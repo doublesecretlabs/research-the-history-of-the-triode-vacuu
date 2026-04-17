@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The History of the Triode Vacuum Tube</title>
+    <style>
+        :root {
+            --amber: #F5A623;
+            --amber-light: #FFF3E0;
+            --amber-dark: #E65100;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b0;
+            --card-bg: #222240;
+            --card-border: #333355;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a0a00 0%, #2d1500 30%, #1a1a2e 100%);
+            text-align: center;
+            padding: 80px 20px 60px;
+            border-bottom: 3px solid var(--amber);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(245,166,35,0.15) 0%, transparent 60%);
+        }
+        .hero h1 {
+            font-size: 3em;
+            color: var(--amber);
+            text-shadow: 0 0 40px rgba(245,166,35,0.3);
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .hero .subtitle {
+            font-size: 1.2em;
+            color: var(--text-muted);
+            font-style: italic;
+            position: relative;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 50px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        section:last-child { border-bottom: none; }
+        h2 {
+            font-size: 2em;
+            color: var(--amber);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--amber-dark);
+            display: inline-block;
+        }
+        h3 {
+            font-size: 1.3em;
+            color: #dda040;
+            margin: 20px 0 10px;
+        }
+        p { margin-bottom: 15px; }
+        a { color: var(--amber); }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .intro-grid img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--card-border);
+        }
+        .how-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: start;
+            margin-top: 20px;
+        }
+        .how-grid img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--card-border);
+            margin-top: 10px;
+        }
+        .tech-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tech-list li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .tech-list li::before {
+            content: '\26A1';
+            position: absolute;
+            left: 0;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--amber-dark), var(--amber), var(--amber-dark));
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 65px;
+            margin-bottom: 35px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 6px;
+            width: 20px;
+            height: 20px;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(245,166,35,0.5);
+            border: 3px solid var(--darker);
+        }
+        .timeline-year {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--amber);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .timeline-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+        .timeline-img {
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 2px solid var(--card-border);
+            max-width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+        }
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .person-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .person-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245,166,35,0.15);
+        }
+        .person-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--amber-dark);
+            margin-bottom: 12px;
+        }
+        .person-card h4 {
+            color: var(--amber);
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+        .person-card .years {
+            color: var(--text-muted);
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+        .person-card p {
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 25px;
+        }
+        .app-card h4 {
+            color: var(--amber);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+        .app-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .legacy-box {
+            background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(245,166,35,0.02));
+            border: 1px solid var(--amber-dark);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        .modern-uses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .modern-use {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 3px solid var(--amber);
+        }
+        .modern-use h4 {
+            color: #fff;
+            font-size: 0.95em;
+            margin-bottom: 4px;
+        }
+        .modern-use p {
+            color: var(--text-muted);
+            font-size: 0.85em;
+            margin-bottom: 0;
+        }
+        .sources {
+            padding: 30px 0;
+        }
+        .sources h2 { font-size: 1.4em; }
+        .sources ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+            columns: 2;
+            column-gap: 30px;
+        }
+        .sources li {
+            padding: 5px 0;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            break-inside: avoid;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            border-top: 1px solid var(--card-border);
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2em; }
+            .intro-grid, .how-grid { grid-template-columns: 1fr; }
+            .sources ul { columns: 1; }
+            .timeline-item { padding-left: 55px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>The Triode Vacuum Tube</h1>
+        <p class="subtitle">The tiny glass bottle that launched the electronic age</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+    <section>
+        <h2>What Is a Triode?</h2>
+        <div class="intro-grid">
+            <div>
+                <p>A <strong>triode</strong> is a three-electrode vacuum tube that can <em>amplify</em> electrical signals &mdash; a small input voltage controls a much larger output current. Invented in 1906, it was the first practical electronic amplifier and the device that made radio broadcasting, long-distance telephony, and eventually digital computing possible.</p>
+                <p>Before the triode, electrical engineering dealt with power generation and telegraphy. After it, engineers could amplify, oscillate, and switch signals at will. The triode didn't just improve existing technology &mdash; it created an entirely new field: <strong>electronics</strong>.</p>
+                <p>Though largely replaced by transistors in the 1950s&ndash;60s, the triode's operating principle &mdash; a small signal controlling a large current flow &mdash; remains the foundation of every amplifying device used today, from MOSFETs to op-amps.</p>
+            </div>
+            <div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Elektronenroehren-auswahl.jpg/579px-Elektronenroehren-auswahl.jpg"
+                     alt="Assortment of vacuum tubes of various sizes and types">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:6px; text-align:center;">A selection of vacuum tubes. Photo: Wikimedia Commons (Stefan Riepl)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section>
+        <h2>How a Triode Works</h2>
+        <div class="how-grid">
+            <div>
+                <p>A triode contains three electrodes sealed inside an evacuated glass envelope:</p>
+                <ul class="tech-list">
+                    <li><strong>Cathode</strong> &mdash; heated to high temperature, it emits electrons into the vacuum via <em>thermionic emission</em>. The electron source.</li>
+                    <li><strong>Anode (Plate)</strong> &mdash; held at a positive voltage (typically 100&ndash;400 V), it attracts the emitted electrons, creating current flow through the tube.</li>
+                    <li><strong>Control Grid</strong> &mdash; a fine wire mesh between cathode and anode. A small negative voltage on the grid repels some electrons, controlling how many reach the plate. This is the key: a <em>tiny</em> grid voltage change produces a <em>large</em> plate current change.</li>
+                </ul>
+                <h3>Key Parameters</h3>
+                <ul class="tech-list">
+                    <li><strong>Amplification factor (&mu;)</strong> &mdash; ratio of plate voltage change to grid voltage change (typical: 10&ndash;100)</li>
+                    <li><strong>Transconductance (g<sub>m</sub>)</strong> &mdash; plate current change per volt of grid change (typical: 1&ndash;10 mA/V)</li>
+                    <li><strong>Plate resistance (r<sub>p</sub>)</strong> &mdash; internal AC resistance; &mu; = g<sub>m</sub> &times; r<sub>p</sub></li>
+                </ul>
+            </div>
+            <div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Triode-english.svg/400px-Triode-english.svg.png"
+                     alt="Labeled cross-section diagram of a triode vacuum tube showing cathode, grid, and anode">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:6px; text-align:center;">Triode cross-section diagram. Source: Wikimedia Commons</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section>
+        <h2>Historical Timeline</h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span class="timeline-year">1883</span>
+                <div class="timeline-title">The Edison Effect</div>
+                <p>Thomas Edison observes that current flows from a heated filament to a nearby metal plate inside a vacuum bulb. He patents the observation but never exploits it. This <em>thermionic emission</em> would become the operating principle of all vacuum tubes.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1904</span>
+                <div class="timeline-title">Fleming's Thermionic Valve (Diode)</div>
+                <p><strong>John Ambrose Fleming</strong>, consulting for Marconi's wireless company, invents the two-element vacuum tube &mdash; the thermionic valve or diode. It rectifies AC into DC, serving as a superior radio wave detector. British Patent No. 24,850.</p>
+                <img class="timeline-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Fleming_valve.jpg/413px-Fleming_valve.jpg"
+                     alt="Fleming's original thermionic valve">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:4px;">Fleming's original thermionic valve. Wikimedia Commons</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1906&ndash;07</span>
+                <div class="timeline-title">De Forest Invents the Audion (Triode)</div>
+                <p><strong>Lee de Forest</strong> adds a third electrode &mdash; a bent wire grid &mdash; between the cathode and anode of a Fleming valve. He calls it the <strong>Audion</strong> and patents it in January 1907 (U.S. Patent 879,532). Initially used as a more sensitive radio detector, its true amplification potential is not yet understood.</p>
+                <img class="timeline-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Audion_tube%2C_Museum_of_the_Moving_Image.jpg/640px-Audion_tube%2C_Museum_of_the_Moving_Image.jpg"
+                     alt="De Forest's Audion tube">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:4px;">De Forest's Audion tube. Wikimedia Commons</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1912</span>
+                <div class="timeline-title">Armstrong's Regenerative Circuit</div>
+                <p><strong>Edwin Howard Armstrong</strong>, a Columbia University student, discovers the <em>regenerative (feedback) circuit</em>. By feeding output back to the input, he achieves vastly increased amplification &mdash; the first practical use of the triode as a true amplifier. A decades-long patent dispute with de Forest follows.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1913&ndash;15</span>
+                <div class="timeline-title">High-Vacuum Tubes</div>
+                <p><strong>Irving Langmuir</strong> at GE and <strong>Harold Arnold</strong> at AT&amp;T independently develop high-vacuum triodes, eliminating the erratic behavior of de Forest's "soft" Audions. Langmuir's <em>pliotron</em> produces reliable, predictable amplification &mdash; the breakthrough that makes triodes commercially viable.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1915</span>
+                <div class="timeline-title">Transcontinental Telephone</div>
+                <p>AT&amp;T inaugurates the first <strong>transcontinental telephone line</strong> on January 25, using triode vacuum tube repeater amplifiers to boost voice signals across 3,400 miles. Alexander Graham Bell in New York speaks to Thomas Watson in San Francisco.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1920s</span>
+                <div class="timeline-title">The Radio Broadcasting Boom</div>
+                <p>Triodes enable practical radio transmitters and receivers. KDKA Pittsburgh begins regular broadcasting in November 1920. The decade sees an explosion of commercial radio &mdash; all powered by vacuum tubes. Armstrong's superheterodyne receiver (patented 1918) becomes the standard architecture.</p>
+                <img class="timeline-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Atwater_Kent_Model_10_Breadboard_Radio.jpg/640px-Atwater_Kent_Model_10_Breadboard_Radio.jpg"
+                     alt="Atwater Kent breadboard radio from the 1920s using vacuum tubes">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:4px;">Atwater Kent breadboard radio, 1920s. Wikimedia Commons</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1930s&ndash;40s</span>
+                <div class="timeline-title">Wartime Peak</div>
+                <p>World War II drives massive vacuum tube production for radar, military communications, and fire-control computers. Specialized types proliferate: miniature tubes, ruggedized military variants, high-power transmitting tubes. Vacuum tubes are now the foundation of all electronics.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1945</span>
+                <div class="timeline-title">ENIAC &mdash; Computing with Tubes</div>
+                <p>The <strong>ENIAC</strong> (Electronic Numerical Integrator and Computer) is completed at the University of Pennsylvania. Using approximately <strong>17,468 vacuum tubes</strong>, it is the first general-purpose electronic computer. It consumes 150 kW and fills an entire room. Tube reliability is a constant challenge &mdash; several fail daily.</p>
+                <img class="timeline-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Eniac.jpg/640px-Eniac.jpg"
+                     alt="ENIAC computer with its rows of vacuum tubes">
+                <p style="font-size:0.8em; color:var(--text-muted); margin-top:4px;">ENIAC at the University of Pennsylvania. Wikimedia Commons / U.S. Army</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1947</span>
+                <div class="timeline-title">The Transistor Is Born</div>
+                <p>On December 23, <strong>John Bardeen</strong>, <strong>Walter Brattain</strong>, and <strong>William Shockley</strong> at Bell Labs demonstrate the first point-contact transistor. Smaller, cheaper, more reliable, and far less power-hungry than vacuum tubes, the transistor will ultimately render them obsolete for most applications.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">1950s&ndash;60s</span>
+                <div class="timeline-title">Transistors Take Over</div>
+                <p>Transistors gradually replace vacuum tubes across all sectors. The invention of the integrated circuit (1958&ndash;59) by Jack Kilby and Robert Noyce accelerates the transition. By the late 1960s, tubes are confined to niche applications. Most tube factories close by the 1970s&ndash;80s.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-year">Today</span>
+                <div class="timeline-title">The Warm Glow Endures</div>
+                <p>Vacuum tubes live on in audiophile hi-fi, guitar amplifiers, professional studio microphone preamps, and some high-power RF transmitters. A dedicated community of hobbyists builds tube amps, and factories in Russia, China, and Slovakia continue to manufacture tubes for these markets.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KEY FIGURES -->
+    <section>
+        <h2>Key Figures</h2>
+        <div class="people-grid">
+            <div class="person-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/John_Ambrose_Fleming_1890.png/220px-John_Ambrose_Fleming_1890.png"
+                     alt="John Ambrose Fleming">
+                <h4>John Ambrose Fleming</h4>
+                <div class="years">1849 &ndash; 1945</div>
+                <p>English engineer who invented the thermionic valve (diode) in 1904, the direct precursor to the triode. Worked with both Maxwell and Edison. Knighted 1929.</p>
+            </div>
+            <div class="person-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lee_De_Forest.jpg/220px-Lee_De_Forest.jpg"
+                     alt="Lee de Forest">
+                <h4>Lee de Forest</h4>
+                <div class="years">1873 &ndash; 1961</div>
+                <p>American inventor of the Audion triode (1906). Self-styled "Father of Radio," he held over 300 patents. Controversial for patent disputes and not initially understanding his own invention's potential.</p>
+            </div>
+            <div class="person-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Edwin_Howard_Armstrong_c.1906.jpg/220px-Edwin_Howard_Armstrong_c.1906.jpg"
+                     alt="Edwin Howard Armstrong">
+                <h4>Edwin H. Armstrong</h4>
+                <div class="years">1890 &ndash; 1954</div>
+                <p>Invented the regenerative circuit, superheterodyne receiver, and FM radio. His feedback circuit unlocked the triode's full amplification power. Tragic figure lost to patent battles.</p>
+            </div>
+            <div class="person-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Irving_Langmuir_and_Guglielmo_Marconi_in_lab.jpg/220px-Irving_Langmuir_and_Guglielmo_Marconi_in_lab.jpg"
+                     alt="Irving Langmuir">
+                <h4>Irving Langmuir</h4>
+                <div class="years">1881 &ndash; 1957</div>
+                <p>GE physicist who developed the high-vacuum triode, making reliable amplification possible. Nobel Prize in Chemistry (1932). His work transformed the triode from curiosity to workhorse.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY APPLICATIONS -->
+    <section>
+        <h2>Key Applications</h2>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="app-icon">&#x1F4FB;</div>
+                <h4>Radio Broadcasting</h4>
+                <p>Triodes made both transmission and reception of radio signals practical. From the 1920s boom through the transistor era, every radio relied on vacuum tubes for amplification, oscillation, and detection.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">&#x1F4DE;</div>
+                <h4>Long-Distance Telephony</h4>
+                <p>Triode repeater amplifiers boosted voice signals across thousands of miles, enabling the 1915 transcontinental telephone line and the global telephone network that followed.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">&#x1F5A5;</div>
+                <h4>Early Computers</h4>
+                <p>From Colossus to ENIAC to UNIVAC, early electronic computers used thousands of vacuum tubes as logic switches. Triodes could represent binary states &mdash; on or off &mdash; enabling digital computation.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">&#x1F3B8;</div>
+                <h4>Audio Amplification</h4>
+                <p>Hi-fi amplifiers and guitar amps continue to use triodes. Their characteristic even-harmonic distortion produces a "warm" sound prized by audiophiles and musicians. Classic amps by Fender, Marshall, and Vox define the sound of rock.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">&#x1F4E1;</div>
+                <h4>Radar</h4>
+                <p>WWII radar systems depended on vacuum tubes (including triodes, magnetrons, and klystrons) to generate, amplify, and detect microwave signals &mdash; a technology that helped win the war.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">&#x1F4FA;</div>
+                <h4>Television</h4>
+                <p>Early television transmitters and receivers were built entirely around vacuum tube circuits. The cathode ray tube (CRT) display itself is a specialized vacuum tube that persisted into the 2000s.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGACY -->
+    <section>
+        <h2>Legacy &amp; Modern Uses</h2>
+        <div class="legacy-box">
+            <p>The triode's fundamental innovation &mdash; using a small signal to control a large current &mdash; is the same principle behind every transistor and MOSFET in use today. Vacuum tube circuit design concepts like load lines, biasing, and feedback carried directly into solid-state electronics. The triode didn't just amplify signals; it amplified human capability, making possible the electronic age we live in.</p>
+
+            <h3>Still Glowing Today</h3>
+            <div class="modern-uses">
+                <div class="modern-use">
+                    <h4>Audiophile Hi-Fi</h4>
+                    <p>Single-ended triode amps using 300B, 2A3, and 845 tubes are prized for their warm, natural sound.</p>
+                </div>
+                <div class="modern-use">
+                    <h4>Guitar Amplifiers</h4>
+                    <p>12AX7 preamp and EL34/6L6 power tubes remain the gold standard for electric guitar tone.</p>
+                </div>
+                <div class="modern-use">
+                    <h4>Recording Studios</h4>
+                    <p>Tube microphone preamps and compressors are studio staples for their musical coloration.</p>
+                </div>
+                <div class="modern-use">
+                    <h4>High-Power RF</h4>
+                    <p>Broadcast transmitters and industrial equipment still use large tubes where solid-state can't match the power levels.</p>
+                </div>
+                <div class="modern-use">
+                    <h4>Military / Aerospace</h4>
+                    <p>Certain tube types resist EMP and radiation, giving them niche value in hardened military systems.</p>
+                </div>
+                <div class="modern-use">
+                    <h4>DIY Community</h4>
+                    <p>A thriving hobby community designs and builds tube amplifiers. Factories in Russia, China, and Slovakia supply new tubes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="sources">
+        <h2>Sources &amp; Further Reading</h2>
+        <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Triode" target="_blank">Wikipedia: Triode</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Vacuum_tube" target="_blank">Wikipedia: Vacuum Tube</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Audion" target="_blank">Wikipedia: Audion</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Lee_de_Forest" target="_blank">Wikipedia: Lee de Forest</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/John_Ambrose_Fleming" target="_blank">Wikipedia: John Ambrose Fleming</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Edwin_Howard_Armstrong" target="_blank">Wikipedia: Edwin Howard Armstrong</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Irving_Langmuir" target="_blank">Wikipedia: Irving Langmuir</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/ENIAC" target="_blank">Wikipedia: ENIAC</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Regenerative_circuit" target="_blank">Wikipedia: Regenerative Circuit</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/History_of_the_transistor" target="_blank">Wikipedia: History of the Transistor</a></li>
+            <li>Terman, F.E. <em>Electronic and Radio Engineering</em> (4th ed., 1955)</li>
+            <li>Amos, S.W. &amp; James, M. <em>Principles of Transistor Circuits</em></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Research compiled April 2026. Images from Wikimedia Commons (public domain / CC-licensed).</p>
+</footer>
+
+</body>
+</html>
